@@ -1,0 +1,18 @@
+# Installed per-model: uv pip install --torch-backend=xpu -r requirements.txt
+numpy
+scipy
+soundfile
+regex
+rapidfuzz
+pandas
+tabulate
+tqdm
+requests
+datasets>=2.19
+huggingface_hub
+torch
+torchaudio
+# NeMo pulls lhotse, lightning, numba etc. and keeps the +xpu torch with --torch-backend=xpu.
+# Verified: torch 2.15.0+xpu, nemo_toolkit 3.0.0, numpy 2.4.6. torchcodec is not needed (audio is passed as wav paths).
+# Runs natively on XPU (model loaded with map_location=xpu:0); no CPU fallback required.
+nemo_toolkit[asr]>=3.0.0

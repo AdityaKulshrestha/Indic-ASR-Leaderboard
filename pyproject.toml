@@ -1,0 +1,40 @@
+[project]
+name = "indic-asr-leaderboard"
+version = "0.1.0"
+description = "Benchmark and leaderboard for ASR models on Indian languages."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "numpy",
+    "scipy",
+    "soundfile",
+    "regex",
+    "rapidfuzz",
+    "pandas",
+    "tabulate",
+    "tqdm",
+    "requests",
+    "datasets>=2.19",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+leaderboard = ["gradio"]
+# Model dependencies live in models/<name>/requirements.txt (one isolated venv per model).
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.setuptools]
+packages = ["indic_asr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

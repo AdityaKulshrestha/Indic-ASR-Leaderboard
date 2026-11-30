@@ -1,0 +1,16 @@
+# Installed per-model: uv pip install --torch-backend=xpu -r requirements.txt
+numpy
+scipy
+soundfile
+regex
+rapidfuzz
+pandas
+tabulate
+tqdm
+requests
+datasets>=2.19
+huggingface_hub
+torch
+torchaudio
+transformers==5.5.3  # model code is written against this exact version; 5.24 breaks KV-cache decoding
+sentencepiece

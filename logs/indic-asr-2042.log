@@ -1,0 +1,8 @@
+[xpu0] start indic_conformer
+[xpu1] start indic_transcribe_core
+[xpu0] indic_conformer exit=0
+[xpu0] start shrutam2
+[xpu0] shrutam2 exit=1
+[xpu0] start pingala
+[xpu0] pingala exit=1
+[2026-11-30T00:18:34.817] error: *** JOB 2042 ON iil-gnrap02 CANCELLED AT 2026-11-30T00:18:34 DUE to SIGNAL Terminated ***

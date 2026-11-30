@@ -1,0 +1,1071 @@
+OneLogger: Setting error_handling_strategy to DISABLE_QUIETLY_AND_REPORT_METRIC_ERROR for rank (rank=0) with OneLogger disabled. To override: explicitly set error_handling_strategy parameter.
+No exporters were provided. This means that no telemetry data will be collected.
+[NeMo I 2026-11-30 02:54:53 mixins:194] Tokenizer SentencePieceTokenizer initialized with 6000 tokens
+[NeMo W 2026-11-30 02:54:55 modelPT:287] You tried to register an artifact under config key=tokenizer.model_path but an artifact for it has already been registered.
+[NeMo W 2026-11-30 02:54:55 modelPT:287] You tried to register an artifact under config key=tokenizer.vocab_path but an artifact for it has already been registered.
+[NeMo W 2026-11-30 02:54:55 modelPT:287] You tried to register an artifact under config key=tokenizer.spe_tokenizer_vocab but an artifact for it has already been registered.
+[NeMo I 2026-11-30 02:54:55 mixins:194] Tokenizer SentencePieceTokenizer initialized with 6000 tokens
+[NeMo W 2026-11-30 02:54:57 modelPT:175] If you intend to do training or fine-tuning, please call the ModelPT.setup_training_data() method and provide a valid configuration file to setup the train data loader.
+    Train config : 
+    manifest_filepath: null
+    sample_rate: 16000
+    use_lhotse: true
+    shard_manifests: false
+    batch_duration: 722.0
+    quadratic_duration: 15
+    num_buckets: 30
+    shuffle: true
+    num_workers: 8
+    pin_memory: true
+    max_duration: 20.0
+    min_duration: 0.5
+    is_tarred: false
+    tarred_audio_filepaths: null
+    shuffle_n: 2048
+    slice_length: 100
+    bucketing_strategy: fully_randomized
+    bucketing_batch_size: null
+    bucket_buffer_size: 10000
+    shuffle_buffer_size: 10000
+    prompt_field: target_lang
+    prompt_dictionary:
+      en-US: 0
+      en: 0
+      en-GB: 1
+      enGB: 1
+      es-ES: 2
+      esES: 2
+      es-US: 3
+      es: 3
+      zh-CN: 4
+      zh-ZH: 4
+      zh-TW: 5
+      hi-IN: 6
+      hi: 6
+      hi-HI: 6
+      ar-AR: 7
+      ar: 7
+      fr-FR: 8
+      fr: 8
+      de-DE: 9
+      de: 9
+      ja-JP: 10
+      ja-JA: 10
+      ru-RU: 11
+      ru: 11
+      pt-BR: 12
+      pt-PT: 13
+      pt: 13
+      ko-KR: 14
+      ko: 14
+      ko-KO: 14
+      it-IT: 15
+      it: 15
+      nl-NL: 16
+      nl: 16
+      pl-PL: 17
+      pl: 17
+      tr-TR: 18
+      tr: 18
+      uk-UA: 19
+      uk: 19
+      ro-RO: 20
+      ro: 20
+      el-GR: 21
+      el: 21
+      cs-CZ: 22
+      cs: 22
+      hu-HU: 23
+      hu: 23
+      sv-SE: 24
+      sv: 24
+      da-DK: 25
+      da: 25
+      fi-FI: 26
+      fi: 26
+      no-NO: 27
+      'no': 27
+      nb-NO: 103
+      nb: 103
+      nn-NO: 104
+      nn: 104
+      sk-SK: 28
+      sk: 28
+      hr-HR: 29
+      hr: 29
+      bg-BG: 30
+      bg: 30
+      lt-LT: 31
+      lt: 31
+      et-EE: 60
+      et: 60
+      lv-LV: 61
+      lv: 61
+      sl-SI: 62
+      sl: 62
+      th-TH: 32
+      vi-VN: 33
+      id-ID: 34
+      ms-MY: 35
+      bn-IN: 36
+      ur-PK: 37
+      fa-IR: 38
+      ta-IN: 39
+      te-IN: 40
+      mr-IN: 41
+      gu-IN: 42
+      kn-IN: 43
+      ml-IN: 44
+      si-LK: 45
+      ne-NP: 46
+      km-KH: 47
+      sw-KE: 48
+      am-ET: 49
+      ha-NG: 50
+      zu-ZA: 51
+      yo-NG: 52
+      ig-NG: 53
+      af-ZA: 54
+      rw-RW: 55
+      so-SO: 56
+      ny-MW: 57
+      ln-CD: 58
+      or-KE: 59
+      he-IL: 64
+      ku-TR: 65
+      az-AZ: 66
+      ka-GE: 67
+      hy-AM: 68
+      uz-UZ: 69
+      tg-TJ: 70
+      ky-KG: 71
+      qu-PE: 80
+      ay-BO: 81
+      gn-PY: 82
+      nah-MX: 83
+      mi-NZ: 96
+      haw-US: 97
+      sm-WS: 98
+      to-TO: 99
+      fr-CA: 100
+      mt-MT: 102
+      auto: 101
+    num_prompts: 128
+    subsampling_factor: 8
+    lang_field: target_lang
+    training_mode: true
+    input_cfg: null
+    use_bucketing: true
+    defer_setup: true
+    initialize_prompt_feature: true
+    cuts_path: null
+    batch_size: null
+    default_prompt_mode: langID
+    unified_auto_ratio: 0.0
+    
+[NeMo W 2026-11-30 02:54:57 modelPT:182] If you intend to do validation, please call the ModelPT.setup_validation_data() or ModelPT.setup_multiple_validation_data() method and provide a valid configuration file to setup the validation data loader(s). 
+    Validation config : 
+    manifest_filepath: null
+    sample_rate: 16000
+    batch_size: null
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    batch_duration: 361.0
+    use_lhotse: true
+    use_bucketing: false
+    max_cuts: 8
+    prompt_field: target_lang
+    prompt_dictionary:
+      en-US: 0
+      en: 0
+      en-GB: 1
+      enGB: 1
+      es-ES: 2
+      esES: 2
+      es-US: 3
+      es: 3
+      zh-CN: 4
+      zh-ZH: 4
+      zh-TW: 5
+      hi-IN: 6
+      hi: 6
+      hi-HI: 6
+      ar-AR: 7
+      ar: 7
+      fr-FR: 8
+      fr: 8
+      de-DE: 9
+      de: 9
+      ja-JP: 10
+      ja-JA: 10
+      ru-RU: 11
+      ru: 11
+      pt-BR: 12
+      pt-PT: 13
+      pt: 13
+      ko-KR: 14
+      ko: 14
+      ko-KO: 14
+      it-IT: 15
+      it: 15
+      nl-NL: 16
+      nl: 16
+      pl-PL: 17
+      pl: 17
+      tr-TR: 18
+      tr: 18
+      uk-UA: 19
+      uk: 19
+      ro-RO: 20
+      ro: 20
+      el-GR: 21
+      el: 21
+      cs-CZ: 22
+      cs: 22
+      hu-HU: 23
+      hu: 23
+      sv-SE: 24
+      sv: 24
+      da-DK: 25
+      da: 25
+      fi-FI: 26
+      fi: 26
+      no-NO: 27
+      'no': 27
+      nb-NO: 103
+      nb: 103
+      nn-NO: 104
+      nn: 104
+      sk-SK: 28
+      sk: 28
+      hr-HR: 29
+      hr: 29
+      bg-BG: 30
+      bg: 30
+      lt-LT: 31
+      lt: 31
+      et-EE: 60
+      et: 60
+      lv-LV: 61
+      lv: 61
+      sl-SI: 62
+      sl: 62
+      th-TH: 32
+      vi-VN: 33
+      id-ID: 34
+      ms-MY: 35
+      bn-IN: 36
+      ur-PK: 37
+      fa-IR: 38
+      ta-IN: 39
+      te-IN: 40
+      mr-IN: 41
+      gu-IN: 42
+      kn-IN: 43
+      ml-IN: 44
+      si-LK: 45
+      ne-NP: 46
+      km-KH: 47
+      sw-KE: 48
+      am-ET: 49
+      ha-NG: 50
+      zu-ZA: 51
+      yo-NG: 52
+      ig-NG: 53
+      af-ZA: 54
+      rw-RW: 55
+      so-SO: 56
+      ny-MW: 57
+      ln-CD: 58
+      or-KE: 59
+      he-IL: 64
+      ku-TR: 65
+      az-AZ: 66
+      ka-GE: 67
+      hy-AM: 68
+      uz-UZ: 69
+      tg-TJ: 70
+      ky-KG: 71
+      qu-PE: 80
+      ay-BO: 81
+      gn-PY: 82
+      nah-MX: 83
+      mi-NZ: 96
+      haw-US: 97
+      sm-WS: 98
+      to-TO: 99
+      fr-CA: 100
+      mt-MT: 102
+      auto: 101
+    num_prompts: 128
+    subsampling_factor: 8
+    training_mode: true
+    name: null
+    initialize_prompt_feature: true
+    defer_setup: true
+    cuts_path: null
+    is_tarred: false
+    tarred_audio_filepaths: null
+    shard_manifests: false
+    num_buckets: 1
+    quadratic_duration: 15
+    min_duration: 0.5
+    max_duration: 30.0
+    default_prompt_mode: langID
+    unified_auto_ratio: 0.0
+    input_cfg: null
+    
+[NeMo W 2026-11-30 02:55:00 nemo_logging:364] /nfs_home/akulshre/Opensource/Indic-ASR-Leaderboard/models/koyal/.venv/lib/python3.11/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+      super().__init__("LSTM", *args, **kwargs)
+    
+[NeMo I 2026-11-30 02:55:01 rnnt_models:226] Using RNNT Loss : warprnnt_numba
+    Loss warprnnt_numba_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0}
+[NeMo I 2026-11-30 02:55:01 rnnt_models:226] Using RNNT Loss : warprnnt_numba
+    Loss warprnnt_numba_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0}
+[NeMo I 2026-11-30 02:55:01 rnnt_models:226] Using RNNT Loss : warprnnt_numba
+    Loss warprnnt_numba_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0}
+[NeMo I 2026-11-30 02:55:01 rnnt_bpe_models_prompt:146] Model with prompt feature has been initialized (RNNT-only)
+[NeMo I 2026-11-30 02:55:03 save_restore_connector:287] Model EncDecRNNTBPEModelWithPrompt was successfully restored from /nfs_home/hface/.cache/huggingface/hub/models--adalat-ai--koyal-indic-600m-1.0/snapshots/959231d2816f60f9ea680246092270fb059e0785/koyal-indic-600m-1.0.nemo.
+skip contextual_asr/bn-IN: language 'bn' filtered or unsupported by koyal-indic
+skip contextual_asr/gu-IN: language 'gu' filtered or unsupported by koyal-indic
+hi-IN: 0it [00:00, ?it/s][NeMo W 2026-11-30 02:55:07 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:07 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:03,  3.12s/it][ATranscribing: 1it [00:03,  3.12s/it]
+[NeMo W 2026-11-30 02:55:10 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:10 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.20it/s][ATranscribing: 1it [00:00,  2.19it/s]
+[NeMo W 2026-11-30 02:55:11 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:11 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.75it/s][ATranscribing: 1it [00:00,  2.74it/s]
+hi-IN: 1it [00:08,  8.27s/it][NeMo W 2026-11-30 02:55:11 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:11 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.34it/s][ATranscribing: 1it [00:00,  1.34it/s]
+hi-IN: 2it [00:09,  3.94s/it][NeMo W 2026-11-30 02:55:12 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:12 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:03,  3.14s/it][ATranscribing: 1it [00:03,  3.14s/it]
+hi-IN: 3it [00:12,  3.66s/it][NeMo W 2026-11-30 02:55:16 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:16 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.49it/s][ATranscribing: 1it [00:00,  1.49it/s]
+hi-IN: 4it [00:13,  2.57s/it][NeMo W 2026-11-30 02:55:17 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:17 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.72it/s][ATranscribing: 1it [00:00,  1.72it/s]
+hi-IN: 5it [00:14,  2.08s/it][NeMo W 2026-11-30 02:55:18 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:18 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.09s/it][ATranscribing: 1it [00:01,  1.09s/it]
+hi-IN: 6it [00:15,  1.81s/it][NeMo W 2026-11-30 02:55:19 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:19 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.28it/s][ATranscribing: 1it [00:00,  1.28it/s]
+hi-IN: 7it [00:16,  1.52s/it][NeMo W 2026-11-30 02:55:20 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:20 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.01it/s][ATranscribing: 1it [00:00,  1.01it/s]
+hi-IN: 8it [00:17,  1.40s/it][NeMo W 2026-11-30 02:55:21 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:21 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.17s/it][ATranscribing: 1it [00:01,  1.17s/it]
+hi-IN: 9it [00:19,  1.39s/it][NeMo W 2026-11-30 02:55:22 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:22 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.10it/s][ATranscribing: 1it [00:00,  1.10it/s]
+hi-IN: 10it [00:20,  1.30s/it][NeMo W 2026-11-30 02:55:23 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:23 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.46it/s][ATranscribing: 1it [00:00,  1.46it/s]
+hi-IN: 11it [00:21,  1.16s/it][NeMo W 2026-11-30 02:55:25 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:25 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.32it/s][ATranscribing: 1it [00:00,  1.32it/s]
+hi-IN: 12it [00:22,  1.22s/it][NeMo W 2026-11-30 02:55:26 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:26 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.31it/s][ATranscribing: 1it [00:00,  1.31it/s]
+hi-IN: 13it [00:23,  1.14s/it][NeMo W 2026-11-30 02:55:27 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:27 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.37s/it][ATranscribing: 1it [00:01,  1.37s/it]
+hi-IN: 14it [00:25,  1.27s/it][NeMo W 2026-11-30 02:55:28 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:28 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.27it/s][ATranscribing: 1it [00:00,  2.27it/s]
+hi-IN: 15it [00:25,  1.07s/it][NeMo W 2026-11-30 02:55:29 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:29 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.27it/s][ATranscribing: 1it [00:00,  1.27it/s]
+hi-IN: 16it [00:26,  1.04s/it][NeMo W 2026-11-30 02:55:30 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:30 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.15s/it][ATranscribing: 1it [00:01,  1.15s/it]
+hi-IN: 17it [00:28,  1.12s/it][NeMo W 2026-11-30 02:55:31 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:31 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.01s/it][ATranscribing: 1it [00:01,  1.01s/it]
+hi-IN: 18it [00:29,  1.14s/it][NeMo W 2026-11-30 02:55:33 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:33 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.63it/s][ATranscribing: 1it [00:00,  1.63it/s]
+hi-IN: 19it [00:30,  1.16s/it][NeMo W 2026-11-30 02:55:34 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:34 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.68it/s][ATranscribing: 1it [00:00,  2.67it/s]
+hi-IN: 20it [00:31,  1.01it/s]hi-IN: 20it [00:31,  1.55s/it]
+contextual_asr/hi-IN: WER 48.32  CER 46.48  RTFx 51.59  (n=611)
+kn-IN: 0it [00:00, ?it/s][NeMo W 2026-11-30 02:55:36 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:36 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.65it/s][ATranscribing: 1it [00:00,  1.65it/s]
+[NeMo W 2026-11-30 02:55:37 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:37 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.49it/s][ATranscribing: 1it [00:00,  2.49it/s]
+[NeMo W 2026-11-30 02:55:38 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:38 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  4.30it/s][ATranscribing: 1it [00:00,  4.29it/s]
+kn-IN: 1it [00:03,  3.91s/it][NeMo W 2026-11-30 02:55:38 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:38 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.00s/it][ATranscribing: 1it [00:01,  1.00s/it]
+kn-IN: 2it [00:05,  2.30s/it][NeMo W 2026-11-30 02:55:39 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:39 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.30it/s][ATranscribing: 1it [00:00,  1.30it/s]
+kn-IN: 3it [00:06,  1.68s/it][NeMo W 2026-11-30 02:55:41 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:41 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.25it/s][ATranscribing: 1it [00:00,  1.25it/s]
+kn-IN: 4it [00:07,  1.59s/it][NeMo W 2026-11-30 02:55:42 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:42 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.10it/s][ATranscribing: 1it [00:00,  1.10it/s]
+kn-IN: 5it [00:08,  1.41s/it][NeMo W 2026-11-30 02:55:43 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:43 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.34it/s][ATranscribing: 1it [00:00,  1.34it/s]
+kn-IN: 6it [00:09,  1.24s/it][NeMo W 2026-11-30 02:55:44 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:44 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.62it/s][ATranscribing: 1it [00:00,  1.62it/s]
+kn-IN: 7it [00:10,  1.09s/it][NeMo W 2026-11-30 02:55:44 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:44 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.05it/s][ATranscribing: 1it [00:00,  1.05it/s]
+kn-IN: 8it [00:11,  1.10s/it][NeMo W 2026-11-30 02:55:46 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:46 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.17it/s][ATranscribing: 1it [00:00,  1.17it/s]
+kn-IN: 9it [00:12,  1.08s/it][NeMo W 2026-11-30 02:55:47 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:47 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.18it/s][ATranscribing: 1it [00:00,  1.18it/s]
+kn-IN: 10it [00:13,  1.06s/it][NeMo W 2026-11-30 02:55:48 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:48 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.30it/s][ATranscribing: 1it [00:00,  1.30it/s]
+kn-IN: 11it [00:14,  1.13s/it][NeMo W 2026-11-30 02:55:49 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:49 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.13it/s][ATranscribing: 1it [00:00,  1.13it/s]
+kn-IN: 12it [00:15,  1.11s/it][NeMo W 2026-11-30 02:55:50 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:50 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.07it/s][ATranscribing: 1it [00:00,  2.07it/s]
+kn-IN: 13it [00:16,  1.03it/s]kn-IN: 13it [00:16,  1.26s/it]
+contextual_asr/kn-IN: WER 63.17  CER 50.84  RTFx 71.14  (n=405)
+ml-IN: 0it [00:00, ?it/s][NeMo W 2026-11-30 02:55:53 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:53 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.32it/s][ATranscribing: 1it [00:00,  1.32it/s]
+[NeMo W 2026-11-30 02:55:54 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:54 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.65it/s][ATranscribing: 1it [00:00,  1.65it/s]
+[NeMo W 2026-11-30 02:55:55 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:55 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.56it/s][ATranscribing: 1it [00:00,  1.56it/s]
+ml-IN: 1it [00:05,  5.26s/it][NeMo W 2026-11-30 02:55:56 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:56 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.50it/s][ATranscribing: 1it [00:00,  1.50it/s]
+ml-IN: 2it [00:06,  2.66s/it][NeMo W 2026-11-30 02:55:57 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:57 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.34it/s][ATranscribing: 1it [00:00,  1.34it/s]
+ml-IN: 3it [00:07,  2.03s/it][NeMo W 2026-11-30 02:55:58 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:58 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.22it/s][ATranscribing: 1it [00:00,  1.22it/s]
+ml-IN: 4it [00:08,  1.62s/it][NeMo W 2026-11-30 02:55:59 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:55:59 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.08it/s][ATranscribing: 1it [00:00,  1.08it/s]
+ml-IN: 5it [00:09,  1.44s/it][NeMo W 2026-11-30 02:56:00 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:00 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.04it/s][ATranscribing: 1it [00:00,  1.04it/s]
+ml-IN: 6it [00:10,  1.33s/it][NeMo W 2026-11-30 02:56:01 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:01 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.53it/s][ATranscribing: 1it [00:00,  1.53it/s]
+ml-IN: 7it [00:11,  1.17s/it][NeMo W 2026-11-30 02:56:02 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:02 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.54it/s][ATranscribing: 1it [00:00,  1.54it/s]
+ml-IN: 8it [00:12,  1.06s/it][NeMo W 2026-11-30 02:56:03 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:03 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.27it/s][ATranscribing: 1it [00:00,  1.27it/s]
+ml-IN: 9it [00:13,  1.03s/it][NeMo W 2026-11-30 02:56:04 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:04 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.20it/s][ATranscribing: 1it [00:00,  2.20it/s]
+ml-IN: 10it [00:14,  1.03s/it][NeMo W 2026-11-30 02:56:05 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:05 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.84it/s][ATranscribing: 1it [00:00,  1.84it/s]
+ml-IN: 11it [00:14,  1.07it/s][NeMo W 2026-11-30 02:56:06 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:06 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.65it/s][ATranscribing: 1it [00:00,  1.65it/s]
+ml-IN: 12it [00:15,  1.13it/s][NeMo W 2026-11-30 02:56:06 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:06 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.62it/s][ATranscribing: 1it [00:00,  2.62it/s]
+ml-IN: 13it [00:16,  1.28it/s]ml-IN: 13it [00:16,  1.25s/it]
+contextual_asr/ml-IN: WER 59.58  CER 50.06  RTFx 69.45  (n=388)
+skip contextual_asr/mr-IN: language 'mr' filtered or unsupported by koyal-indic
+skip contextual_asr/or-IN: language 'or' filtered or unsupported by koyal-indic
+skip contextual_asr/pa-IN: language 'pa' filtered or unsupported by koyal-indic
+skip contextual_asr/ta-IN: language 'ta' filtered or unsupported by koyal-indic
+te-IN: 0it [00:00, ?it/s][NeMo W 2026-11-30 02:56:10 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:10 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.38it/s][ATranscribing: 1it [00:00,  1.38it/s]
+[NeMo W 2026-11-30 02:56:11 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:11 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.14it/s][ATranscribing: 1it [00:00,  2.14it/s]
+[NeMo W 2026-11-30 02:56:11 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:11 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.23it/s][ATranscribing: 1it [00:00,  2.23it/s]
+te-IN: 1it [00:04,  4.90s/it][NeMo W 2026-11-30 02:56:12 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:12 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.14s/it][ATranscribing: 1it [00:01,  1.14s/it]
+te-IN: 2it [00:06,  3.05s/it][NeMo W 2026-11-30 02:56:14 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:14 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.28it/s][ATranscribing: 1it [00:00,  1.28it/s]
+te-IN: 3it [00:07,  2.10s/it][NeMo W 2026-11-30 02:56:15 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:15 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.44it/s][ATranscribing: 1it [00:00,  1.44it/s]
+te-IN: 4it [00:08,  1.61s/it][NeMo W 2026-11-30 02:56:15 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:15 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.05s/it][ATranscribing: 1it [00:01,  1.05s/it]
+te-IN: 5it [00:09,  1.48s/it][NeMo W 2026-11-30 02:56:17 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:17 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.14it/s][ATranscribing: 1it [00:00,  1.14it/s]
+te-IN: 6it [00:10,  1.33s/it][NeMo W 2026-11-30 02:56:18 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:18 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.07s/it][ATranscribing: 1it [00:01,  1.07s/it]
+te-IN: 7it [00:12,  1.30s/it][NeMo W 2026-11-30 02:56:19 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:19 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.20s/it][ATranscribing: 1it [00:01,  1.20s/it]
+te-IN: 8it [00:13,  1.33s/it][NeMo W 2026-11-30 02:56:21 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:21 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.47it/s][ATranscribing: 1it [00:00,  1.47it/s]
+te-IN: 9it [00:14,  1.29s/it][NeMo W 2026-11-30 02:56:22 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:22 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.85it/s][ATranscribing: 1it [00:00,  1.85it/s]
+te-IN: 10it [00:15,  1.12s/it][NeMo W 2026-11-30 02:56:22 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:22 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.92it/s][ATranscribing: 1it [00:00,  1.92it/s]
+te-IN: 11it [00:16,  1.01it/s][NeMo W 2026-11-30 02:56:23 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:23 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.01s/it][ATranscribing: 1it [00:01,  1.01s/it]
+te-IN: 12it [00:17,  1.05s/it][NeMo W 2026-11-30 02:56:24 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:24 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.62it/s][ATranscribing: 1it [00:00,  1.62it/s]
+te-IN: 13it [00:18,  1.02it/s]te-IN: 13it [00:18,  1.39s/it]
+contextual_asr/te-IN: WER 55.32  CER 45.98  RTFx 67.56  (n=413)
+skip indicst/conv-bn: language 'bn' filtered or unsupported by koyal-indic
+skip indicst/conv-gu: language 'gu' filtered or unsupported by koyal-indic
+conv-hi: 0it [00:00, ?it/s][NeMo W 2026-11-30 02:56:33 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:33 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.22it/s][ATranscribing: 1it [00:00,  1.22it/s]
+[NeMo W 2026-11-30 02:56:34 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:34 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.41it/s][ATranscribing: 1it [00:00,  1.41it/s]
+[NeMo W 2026-11-30 02:56:35 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:35 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.52it/s][ATranscribing: 1it [00:00,  1.52it/s]
+conv-hi: 1it [00:11, 11.04s/it][NeMo W 2026-11-30 02:56:36 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:36 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.41it/s][ATranscribing: 1it [00:00,  1.41it/s]
+conv-hi: 2it [00:11,  5.10s/it][NeMo W 2026-11-30 02:56:37 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:37 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.29it/s][ATranscribing: 1it [00:00,  1.29it/s]
+conv-hi: 3it [00:12,  3.21s/it][NeMo W 2026-11-30 02:56:38 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:38 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.33it/s][ATranscribing: 1it [00:00,  1.33it/s]
+conv-hi: 4it [00:13,  2.32s/it][NeMo W 2026-11-30 02:56:39 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:39 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.01it/s][ATranscribing: 1it [00:00,  1.01it/s]
+conv-hi: 5it [00:15,  1.91s/it][NeMo W 2026-11-30 02:56:40 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:40 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.36it/s][ATranscribing: 1it [00:00,  1.36it/s]
+conv-hi: 6it [00:16,  1.58s/it][NeMo W 2026-11-30 02:56:41 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:41 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.51it/s][ATranscribing: 1it [00:00,  1.51it/s]
+conv-hi: 7it [00:17,  1.45s/it][NeMo W 2026-11-30 02:56:42 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:42 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.29it/s][ATranscribing: 1it [00:00,  2.29it/s]
+conv-hi: 8it [00:17,  1.18s/it][NeMo W 2026-11-30 02:56:43 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:43 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.80it/s][ATranscribing: 1it [00:00,  1.80it/s]
+conv-hi: 9it [00:18,  1.04s/it][NeMo W 2026-11-30 02:56:44 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:44 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.39it/s][ATranscribing: 1it [00:00,  1.39it/s]
+conv-hi: 10it [00:19,  1.01s/it][NeMo W 2026-11-30 02:56:44 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:44 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.08it/s][ATranscribing: 1it [00:00,  1.08it/s]
+conv-hi: 11it [00:20,  1.05s/it][NeMo W 2026-11-30 02:56:46 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:46 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.11it/s][ATranscribing: 1it [00:00,  1.11it/s]
+conv-hi: 12it [00:21,  1.06s/it][NeMo W 2026-11-30 02:56:47 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:47 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.20it/s][ATranscribing: 1it [00:00,  1.20it/s]
+conv-hi: 13it [00:22,  1.05s/it][NeMo W 2026-11-30 02:56:48 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:48 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.12it/s][ATranscribing: 1it [00:00,  1.12it/s]
+conv-hi: 14it [00:24,  1.16s/it][NeMo W 2026-11-30 02:56:49 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:49 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.28it/s][ATranscribing: 1it [00:00,  1.28it/s]
+conv-hi: 15it [00:25,  1.11s/it][NeMo W 2026-11-30 02:56:50 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:50 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.94it/s][ATranscribing: 1it [00:00,  1.94it/s]
+conv-hi: 16it [00:25,  1.01it/s]conv-hi: 16it [00:25,  1.62s/it]
+indicst/conv-hi: WER 23.47  CER 11.77  RTFx 143.11  (n=500)
+conv-kn: 0it [00:00, ?it/s][NeMo W 2026-11-30 02:56:59 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:56:59 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.08it/s][ATranscribing: 1it [00:00,  1.08it/s]
+[NeMo W 2026-11-30 02:57:00 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:00 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.21it/s][ATranscribing: 1it [00:00,  1.21it/s]
+[NeMo W 2026-11-30 02:57:01 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:01 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.35it/s][ATranscribing: 1it [00:00,  1.34it/s]
+conv-kn: 1it [00:11, 11.29s/it][NeMo W 2026-11-30 02:57:02 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:02 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.04s/it][ATranscribing: 1it [00:01,  1.04s/it]
+conv-kn: 2it [00:12,  5.37s/it][NeMo W 2026-11-30 02:57:04 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:04 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.22s/it][ATranscribing: 1it [00:01,  1.22s/it]
+conv-kn: 3it [00:14,  3.71s/it][NeMo W 2026-11-30 02:57:05 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:05 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.27it/s][ATranscribing: 1it [00:00,  1.27it/s]
+conv-kn: 4it [00:15,  2.63s/it][NeMo W 2026-11-30 02:57:06 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:06 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.79it/s][ATranscribing: 1it [00:00,  1.79it/s]
+conv-kn: 5it [00:15,  1.95s/it][NeMo W 2026-11-30 02:57:07 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:07 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.63it/s][ATranscribing: 1it [00:00,  1.63it/s]
+conv-kn: 6it [00:16,  1.57s/it][NeMo W 2026-11-30 02:57:08 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:08 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.33it/s][ATranscribing: 1it [00:00,  1.33it/s]
+conv-kn: 7it [00:17,  1.36s/it][NeMo W 2026-11-30 02:57:09 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:09 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.06it/s][ATranscribing: 1it [00:00,  1.06it/s]
+conv-kn: 8it [00:18,  1.29s/it][NeMo W 2026-11-30 02:57:10 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:10 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.19it/s][ATranscribing: 1it [00:00,  1.19it/s]
+conv-kn: 9it [00:19,  1.22s/it][NeMo W 2026-11-30 02:57:11 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:11 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.22s/it][ATranscribing: 1it [00:01,  1.22s/it]
+conv-kn: 10it [00:21,  1.28s/it][NeMo W 2026-11-30 02:57:13 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:13 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.00it/s][ATranscribing: 1it [00:00,  1.00it/s]
+conv-kn: 11it [00:22,  1.36s/it][NeMo W 2026-11-30 02:57:14 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:14 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.15s/it][ATranscribing: 1it [00:01,  1.15s/it]
+conv-kn: 12it [00:24,  1.36s/it][NeMo W 2026-11-30 02:57:15 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:15 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:01,  1.29s/it][ATranscribing: 1it [00:01,  1.29s/it]
+conv-kn: 13it [00:25,  1.40s/it][NeMo W 2026-11-30 02:57:17 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:17 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.89it/s][ATranscribing: 1it [00:00,  1.89it/s]
+conv-kn: 14it [00:26,  1.19s/it][NeMo W 2026-11-30 02:57:17 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:17 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.60it/s][ATranscribing: 1it [00:00,  2.60it/s]
+conv-kn: 15it [00:27,  1.01s/it][NeMo W 2026-11-30 02:57:18 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:18 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.76it/s][ATranscribing: 1it [00:00,  1.76it/s]
+conv-kn: 16it [00:27,  1.08it/s]conv-kn: 16it [00:27,  1.74s/it]
+indicst/conv-kn: WER 26.87  CER 8.52  RTFx 158.24  (n=500)
+conv-ml: 0it [00:00, ?it/s][NeMo W 2026-11-30 02:57:27 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:27 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.30it/s][ATranscribing: 1it [00:00,  1.30it/s]
+[NeMo W 2026-11-30 02:57:28 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:28 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.31it/s][ATranscribing: 1it [00:00,  2.31it/s]
+[NeMo W 2026-11-30 02:57:29 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:29 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.75it/s][ATranscribing: 1it [00:00,  1.75it/s]
+conv-ml: 1it [00:10, 10.86s/it][NeMo W 2026-11-30 02:57:30 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:30 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.42it/s][ATranscribing: 1it [00:00,  1.42it/s]
+conv-ml: 2it [00:11,  5.00s/it][NeMo W 2026-11-30 02:57:30 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:30 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.05it/s][ATranscribing: 1it [00:00,  1.05it/s]
+conv-ml: 3it [00:12,  3.25s/it][NeMo W 2026-11-30 02:57:32 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:32 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.65it/s][ATranscribing: 1it [00:00,  1.65it/s]
+conv-ml: 4it [00:13,  2.29s/it][NeMo W 2026-11-30 02:57:32 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:32 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.80it/s][ATranscribing: 1it [00:00,  1.80it/s]
+conv-ml: 5it [00:14,  1.74s/it][NeMo W 2026-11-30 02:57:34 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:34 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.67it/s][ATranscribing: 1it [00:00,  1.67it/s]
+conv-ml: 6it [00:15,  1.55s/it][NeMo W 2026-11-30 02:57:34 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:34 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.89it/s][ATranscribing: 1it [00:00,  1.89it/s]
+conv-ml: 7it [00:16,  1.28s/it][NeMo W 2026-11-30 02:57:35 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:35 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.62it/s][ATranscribing: 1it [00:00,  1.62it/s]
+conv-ml: 8it [00:17,  1.14s/it][NeMo W 2026-11-30 02:57:36 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:36 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.03it/s][ATranscribing: 1it [00:00,  2.03it/s]
+conv-ml: 9it [00:17,  1.00it/s][NeMo W 2026-11-30 02:57:37 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:37 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.04it/s][ATranscribing: 1it [00:00,  2.04it/s]
+conv-ml: 10it [00:18,  1.11it/s][NeMo W 2026-11-30 02:57:37 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:37 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.16it/s][ATranscribing: 1it [00:00,  1.16it/s]
+conv-ml: 11it [00:19,  1.06it/s][NeMo W 2026-11-30 02:57:38 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:38 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.95it/s][ATranscribing: 1it [00:00,  1.95it/s]
+conv-ml: 12it [00:20,  1.14it/s][NeMo W 2026-11-30 02:57:39 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:39 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.10it/s][ATranscribing: 1it [00:00,  1.10it/s]
+conv-ml: 13it [00:21,  1.03s/it][NeMo W 2026-11-30 02:57:40 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:40 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.50it/s][ATranscribing: 1it [00:00,  1.50it/s]
+conv-ml: 14it [00:22,  1.02it/s][NeMo W 2026-11-30 02:57:41 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:41 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.38it/s][ATranscribing: 1it [00:00,  1.38it/s]
+conv-ml: 15it [00:23,  1.04it/s][NeMo W 2026-11-30 02:57:42 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:42 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.92it/s][ATranscribing: 1it [00:00,  1.92it/s]
+conv-ml: 16it [00:24,  1.13it/s]conv-ml: 16it [00:24,  1.52s/it]
+indicst/conv-ml: WER 18.74  CER 6.27  RTFx 177.13  (n=500)
+skip indicst/conv-mr: language 'mr' filtered or unsupported by koyal-indic
+skip indicst/conv-ta: language 'ta' filtered or unsupported by koyal-indic
+conv-te: 0it [00:00, ?it/s][NeMo W 2026-11-30 02:57:51 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:51 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.27it/s][ATranscribing: 1it [00:00,  1.27it/s]
+[NeMo W 2026-11-30 02:57:52 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:52 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.53it/s][ATranscribing: 1it [00:00,  2.53it/s]
+[NeMo W 2026-11-30 02:57:53 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:53 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.53it/s][ATranscribing: 1it [00:00,  2.53it/s]
+conv-te: 1it [00:10, 10.57s/it][NeMo W 2026-11-30 02:57:54 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:54 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.71it/s][ATranscribing: 1it [00:00,  1.70it/s]
+conv-te: 2it [00:11,  5.13s/it][NeMo W 2026-11-30 02:57:55 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:55 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.80it/s][ATranscribing: 1it [00:00,  1.80it/s]
+conv-te: 3it [00:12,  3.14s/it][NeMo W 2026-11-30 02:57:56 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:56 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.60it/s][ATranscribing: 1it [00:00,  1.60it/s]
+conv-te: 4it [00:13,  2.22s/it][NeMo W 2026-11-30 02:57:56 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:56 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.45it/s][ATranscribing: 1it [00:00,  1.45it/s]
+conv-te: 5it [00:14,  1.74s/it][NeMo W 2026-11-30 02:57:57 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:57 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.69it/s][ATranscribing: 1it [00:00,  1.69it/s]
+conv-te: 6it [00:15,  1.42s/it][NeMo W 2026-11-30 02:57:58 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:58 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.44it/s][ATranscribing: 1it [00:00,  2.44it/s]
+conv-te: 7it [00:15,  1.16s/it][NeMo W 2026-11-30 02:57:59 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:57:59 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.33it/s][ATranscribing: 1it [00:00,  1.32it/s]
+conv-te: 8it [00:16,  1.09s/it][NeMo W 2026-11-30 02:58:00 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:58:00 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.52it/s][ATranscribing: 1it [00:00,  1.52it/s]
+conv-te: 9it [00:18,  1.18s/it][NeMo W 2026-11-30 02:58:01 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:58:01 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.29it/s][ATranscribing: 1it [00:00,  2.29it/s]
+conv-te: 10it [00:18,  1.01s/it][NeMo W 2026-11-30 02:58:02 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:58:02 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.70it/s][ATranscribing: 1it [00:00,  2.70it/s]
+conv-te: 11it [00:19,  1.14it/s][NeMo W 2026-11-30 02:58:02 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:58:02 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.11it/s][ATranscribing: 1it [00:00,  2.11it/s]
+conv-te: 12it [00:20,  1.20it/s][NeMo W 2026-11-30 02:58:03 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:58:03 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.64it/s][ATranscribing: 1it [00:00,  1.64it/s]
+conv-te: 13it [00:20,  1.19it/s][NeMo W 2026-11-30 02:58:04 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:58:04 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.52it/s][ATranscribing: 1it [00:00,  1.52it/s]
+conv-te: 14it [00:21,  1.18it/s][NeMo W 2026-11-30 02:58:05 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:58:05 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  1.99it/s][ATranscribing: 1it [00:00,  1.99it/s]
+conv-te: 15it [00:22,  1.24it/s][NeMo W 2026-11-30 02:58:05 dataloader:881] The following configuration keys are ignored by Lhotse dataloader: initialize_prompt_feature,num_prompts,labels,default_lang,subsampling_factor,prompt_dictionary,window_stride,trim_silence
+[NeMo W 2026-11-30 02:58:05 dataloader:533] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+
+Transcribing: 0it [00:00, ?it/s][A
+Transcribing: 1it [00:00,  2.89it/s][ATranscribing: 1it [00:00,  2.89it/s]
+conv-te: 16it [00:23,  1.37it/s]conv-te: 16it [00:23,  1.44s/it]
+indicst/conv-te: WER 7.88  CER 2.39  RTFx 171.25  (n=500)
+skip indicst/conv-en: language 'en' filtered or unsupported by koyal-indic
+
+### contextual_asr (WER, lower is better)
+
+| Model                                       |   Avg WER |   RTFx |     bn |     gu |     hi |     kn |     ml |     mr |     or |     pa |     ta |     te |
+|:--------------------------------------------|----------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
+| bodhan-ai/indic-transcribe-core             |     45.26 |   8.55 |  29.57 |  37.49 |  36.94 |  62.81 |  51.62 |  40.53 |  49.91 |  33.5  |  66.95 |  43.26 |
+| ai4bharat/indic-conformer-600m-multilingual |     47.32 |  11.23 |  36.75 |  42.88 |  41.64 |  61.46 |  53.89 |  38.91 |  49.5  |  40.6  |  57.3  |  50.29 |
+| bharatgenai/Shrutam-2                       |     56.34 |  17.42 |  45.92 |  53.97 |  45.84 |  67.43 |  63.14 |  48.12 |  60.74 |  48.95 |  67.14 |  62.14 |
+| adalat-ai/koyal-indic-600m-1.0              |     56.6  |  64.94 | nan    | nan    |  48.32 |  63.17 |  59.58 | nan    | nan    | nan    | nan    |  55.32 |
+| shunyalabs/pingala-v1-universal             |    192.78 |   7.01 | 135.66 | 257.23 | 168.2  | 126.56 | 312.06 | 113.78 | nan    | 238.01 | 139.26 | 244.26 |
+
+### indicst (WER, lower is better)
+
+| Model                           |   Avg WER |   RTFx |     bn |     en |     gu |    hi |     kn |     ml |     mr |     ta |    te |
+|:--------------------------------|----------:|-------:|-------:|-------:|-------:|------:|-------:|-------:|-------:|-------:|------:|
+| bodhan-ai/indic-transcribe-core |      7.7  |  10.23 |  12.26 |   5.15 |   1.88 | 24.15 |   6.14 |   9.32 |   4.69 |   3.52 |  2.21 |
+| bharatgenai/Shrutam-2           |     14.18 |  32.19 |  16.37 | nan    |   5.09 | 22.76 |  14.9  |  20.1  |   8.61 |  13.11 | 12.47 |
+| adalat-ai/koyal-indic-600m-1.0  |     19.24 | 162.43 | nan    | nan    | nan    | 23.47 |  26.87 |  18.74 | nan    | nan    |  7.88 |
+| shunyalabs/pingala-v1-universal |     84.28 |  20.07 |  44.5  |   5.9  | 103.27 | 35.8  | 101.11 | 197.62 |  54.22 | 123.56 | 92.56 |

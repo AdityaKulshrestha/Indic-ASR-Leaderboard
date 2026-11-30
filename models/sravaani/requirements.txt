@@ -1,0 +1,17 @@
+# Installed per-model: uv pip install --torch-backend=xpu -r requirements.txt
+numpy
+scipy
+soundfile
+regex
+rapidfuzz
+pandas
+tabulate
+tqdm
+requests
+datasets>=2.19
+huggingface_hub
+torch
+torchaudio
+transformers>=4.45
+accelerate
+sentencepiece

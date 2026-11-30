@@ -1,0 +1,8 @@
+[xpu1] start shrutam2
+[xpu0] start indic_transcribe_core
+[xpu1] shrutam2 exit=1
+[xpu1] start sravaani
+[xpu1] sravaani exit=0
+[xpu0] indic_transcribe_core exit=0
+[xpu0] start koyal
+[xpu0] koyal exit=0
