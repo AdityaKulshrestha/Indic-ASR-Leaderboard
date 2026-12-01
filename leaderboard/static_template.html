@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indic ASR Leaderboard</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2233;--mute:#6b7389;--line:#e6e9f2;--brand:#4f46e5;--brand2:#0ea5e9;--chip:#eef0f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#312e81,#4f46e5 45%,#0ea5e9);color:#fff;padding:36px 20px 64px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+header h1{margin:0 0 6px;font-size:2rem;letter-spacing:-.02em}
+header p{margin:0;max-width:820px;opacity:.92}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.85rem}
+.stat b{font-size:1rem}
+main{margin-top:-40px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(30,40,90,.07);padding:16px 18px;margin-bottom:16px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 22px}
+.ctl label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:6px;font-weight:600}
+.seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px}
+.seg button,.chip,.tab{font:inherit;border:0;cursor:pointer;color:var(--ink)}
+.seg button{background:transparent;padding:6px 14px;border-radius:8px;font-size:.88rem}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);color:var(--brand);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);padding:4px 11px;border-radius:999px;font-size:.82rem;transition:.15s}
+.chip:hover{background:#e0e4f5}.chip.on{background:var(--brand);color:#fff}
+input[type=search]{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:#fff;border:1px solid var(--line);padding:9px 18px;border-radius:10px;font-weight:600;font-size:.92rem;color:var(--mute)}
+.tab:hover{color:var(--brand)}.tab.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.35)}
+.tablewrap{overflow:auto;max-height:78vh;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 11px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#f1f3fb;z-index:2;cursor:pointer;user-select:none;font-weight:600;font-size:.78rem}
+th.grp{top:0;text-align:center;cursor:default;background:#e7eaf8;color:var(--brand)}
+tr.sub th{top:31px}
+th:hover:not(.grp){color:var(--brand)}
+td.model,th.model{text-align:left;position:sticky;left:0;background:#fff;z-index:1;min-width:230px}
+th.model{background:#f1f3fb;z-index:3}
+td.rank{text-align:center;color:var(--mute);width:42px}
+td.avg{font-weight:700;border-left:2px solid var(--line);border-right:2px solid var(--line);background:#fafbff}
+tr:hover td{background-color:#f5f6ff}tr:hover td.model{background:#f5f6ff}
+.sz{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--chip);color:var(--mute);font-size:.72rem}
+.na{color:#c2c7d6}
+.note{color:var(--mute);font-size:.82rem;margin:10px 2px 0}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+a{color:var(--brand)}footer h3{margin:.2rem 0}
+footer p{margin:.3rem 0 .9rem;color:#444}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>🎙️ Indic ASR Leaderboard</h1>
+<p>Benchmarking speech recognition for Indian languages across the RinggAI Hindi benchmark and ARTPARK-IISc Vaani. Filter by model size and language, then explore overall, per-dataset, per-language and fully detailed views.</p>
+<div class="stats" id="stats"></div>
+</div></header>
+<main class="wrap">
+<div class="card controls">
+  <div class="ctl"><label>Metric</label><div class="seg" id="kind"><button data-v="wer" class="on">WER</button><button data-v="cer">CER</button></div></div>
+  <div class="ctl"><label>Text</label><div class="seg" id="norm"><button data-v="1" class="on">Normalised</button><button data-v="0">Unnormalised</button></div></div>
+  <div class="ctl"><label>Model size</label><div class="chips" id="sizes"></div></div>
+  <div class="ctl"><label>Search model</label><input type="search" id="q" placeholder="e.g. conformer"></div>
+  <div class="ctl" style="grid-column:1/-1"><label>Languages <span style="text-transform:none;letter-spacing:0">(none selected = all)</span></label><div class="chips" id="langs"></div></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="card"><div class="tablewrap" id="table"></div><p class="note" id="note"></p></div>
+<footer class="card">
+<h3>Submit your model</h3>
+<p>Email the model link, supported languages and access instructions, or run the benchmark yourself and send the <code>summary.json</code>: <a href="https://github.com/AdityaKulshrestha/Indic-ASR-Leaderboard">github.com/AdityaKulshrestha/Indic-ASR-Leaderboard</a>.</p>
+<h3>Credits</h3>
+<p>Datasets: <a href="https://huggingface.co/datasets/RinggAI/ASR-Benchmarking-Dataset">RinggAI/ASR-Benchmarking-Dataset</a> (Common Voice, FLEURS, IndicTTS, Kathbath, MUCS) and <a href="https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0">ARTPARK-IISc/Vaani-Benchmark-V1.0</a>. Methodology inspired by the Open ASR Leaderboard.</p>
+</footer>
+</main>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const S = {tab: "overview", kind: "wer", norm: true, size: "all", langs: new Set(), q: "", sort: {key: "avg", dir: 1}};
+const SIZES = [["all", "All", 0, 1e12], ["s", "< 500M", 0, 5e8], ["m", "500M - 1B", 5e8, 1e9], ["l", "> 1B", 1e9, 1e12]];
+const TABS = [["overview", "Overview"], ...Object.entries(D.datasets).map(([k, v]) => [k, v]), ["language", "By language"], ["detail", "Detailed"]];
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const fmtSize = p => !p ? "?" : p >= 1e9 ? (p / 1e9).toFixed(1).replace(".0", "") + "B" : Math.round(p / 1e6) + "M";
+const metricKey = () => S.kind + (S.norm ? "" : "_raw");
+const langName = c => D.langs[c] || c;
+
+function scoped() {
+  const k = metricKey(), [, , lo, hi] = SIZES.find(s => s[0] === S.size), q = S.q.trim().toLowerCase();
+  return D.rows.filter(r => r[k] != null && (S.langs.size === 0 || S.langs.has(r.lang)) &&
+    (S.size === "all" || (D.sizes[r.model] >= lo && D.sizes[r.model] < hi)) && (!q || r.model.toLowerCase().includes(q)));
+}
+
+// cols: [{key,label,group}], cell(rowsOfModel, col) -> value
+function build(rows, cols, cellRows) {
+  const k = metricKey(), by = {};
+  rows.forEach(r => (by[r.model] ||= []).push(r));
+  return Object.entries(by).map(([model, rs]) => ({
+    model, size: D.sizes[model], avg: mean(rs.map(r => r[k])), rtfx: mean(rs.map(r => r.rtfx)),
+    langs: new Set(rs.map(r => r.lang)).size,
+    cells: Object.fromEntries(cols.map(c => [c.key, mean(cellRows(rs, c).map(r => r[k]))])),
+  }));
+}
+
+function heat(v, lo, hi) {
+  if (v == null) return "";
+  const t = hi > lo ? (v - lo) / (hi - lo) : 0;
+  return `background-color:hsla(${Math.round(135 - 135 * Math.min(1, t))},70%,52%,.20)`;
+}
+
+function render() {
+  const rows = scoped(), k = metricKey();
+  let cols = [], cellRows, extra = true, grouped = false, note = "";
+  const rs = D.datasets[S.tab] ? rows.filter(r => r.dataset === S.tab) : rows;
+  if (S.tab === "overview") {
+    cols = Object.entries(D.datasets).filter(([d]) => rows.some(r => r.dataset === d)).map(([d, t]) => ({key: d, label: t}));
+    cellRows = (a, c) => a.filter(r => r.dataset === c.key);
+    note = "Average over every benchmark subset that matches the filters. Columns show the average per dataset.";
+  } else if (S.tab === "language") {
+    const cnt = {}; rows.forEach(r => cnt[r.lang] = (cnt[r.lang] || 0) + 1);
+    cols = Object.keys(cnt).sort((a, b) => langName(a).localeCompare(langName(b))).map(l => ({key: l, label: langName(l)}));
+    cellRows = (a, c) => a.filter(r => r.lang === c.key);
+    note = "Each language averages all benchmark subsets in that language (across datasets).";
+  } else if (S.tab === "detail") {
+    grouped = true;
+    const seen = new Set();
+    rows.forEach(r => { const key = r.dataset + "/" + r.subset; if (!seen.has(key)) { seen.add(key); cols.push({key, label: r.dataset === "vaani" ? langName(r.lang) : r.subset, group: D.datasets[r.dataset]}); } });
+    cellRows = (a, c) => a.filter(r => r.dataset + "/" + r.subset === c.key);
+    note = "Every dataset subset side by side. Empty cells: the model does not support that language.";
+  } else {
+    const seen = new Set();
+    rs.forEach(r => { if (!seen.has(r.subset)) { seen.add(r.subset); cols.push({key: r.subset, label: S.tab === "vaani" ? langName(r.lang) : r.subset}); } });
+    cellRows = (a, c) => a.filter(r => r.subset === c.key);
+    note = "Per-subset " + S.kind.toUpperCase() + ". Rank is by the average over the displayed subsets.";
+  }
+  const data = build(rs, cols, cellRows);
+  const sk = S.sort.key;
+  const val = m => sk === "avg" ? m.avg : sk === "rtfx" ? m.rtfx : sk === "model" ? m.model.toLowerCase() : sk === "size" ? m.size : m.cells[sk];
+  data.sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (x == null) return 1; if (y == null) return -1;
+    return (x < y ? -1 : x > y ? 1 : 0) * S.sort.dir;
+  });
+  if (!data.length) { $("table").innerHTML = '<div class="empty">No results match these filters.</div>'; $("note").textContent = ""; return; }
+
+  const rng = {}; // colour scale per column
+  cols.forEach(c => { const v = data.map(m => m.cells[c.key]).filter(x => x != null); rng[c.key] = [Math.min(...v), Math.max(...v)]; });
+  const av = data.map(m => m.avg), arng = [Math.min(...av), Math.max(...av)];
+  const arrow = key => S.sort.key === key ? (S.sort.dir === 1 ? " ▲" : " ▼") : "";
+  const th = (key, label, cls = "") => `<th class="${cls}" data-k="${key}">${label}${arrow(key)}</th>`;
+  const fixed = th("avg", "Avg " + S.kind.toUpperCase());
+  let head = "";
+  const lead = th("rank", "#", "").replace('data-k="rank"', 'data-k="avg"') + th("model", "Model", "model") + th("size", "Size") + fixed + th("rtfx", "RTFx");
+  const tail = S.tab === "overview" ? th("langs", "Langs") : "";
+  if (grouped) {
+    const gs = []; cols.forEach(c => { const g = gs[gs.length - 1]; g && g.n && g.name === c.group ? g.n++ : gs.push({name: c.group, n: 1}); });
+    head = `<tr><th class="grp" colspan="5"></th>${gs.map(g => `<th class="grp" colspan="${g.n}">${g.name}</th>`).join("")}</tr><tr class="sub">${lead}${cols.map(c => th(c.key, c.label)).join("")}</tr>`;
+  } else head = `<tr>${lead}${cols.map(c => th(c.key, c.label)).join("")}${tail}</tr>`;
+  const medal = ["🥇", "🥈", "🥉"];
+  const body = data.map((m, i) => {
+    const cells = cols.map(c => { const v = m.cells[c.key]; return v == null ? '<td class="na">–</td>' : `<td style="${heat(v, ...rng[c.key])}">${v.toFixed(2)}</td>`; }).join("");
+    return `<tr><td class="rank">${S.sort.key === "avg" && S.sort.dir === 1 ? medal[i] || i + 1 : i + 1}</td><td class="model">${m.model}</td><td>${fmtSize(m.size)}</td>` +
+      `<td class="avg" style="${heat(m.avg, ...arng)}">${m.avg.toFixed(2)}</td><td>${m.rtfx.toFixed(1)}</td>${cells}${S.tab === "overview" ? `<td>${m.langs}</td>` : ""}</tr>`;
+  }).join("");
+  $("table").innerHTML = `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  $("note").textContent = note + " Lower is better. RTFx = seconds of audio per second of compute (higher is faster).";
+  document.querySelectorAll("th[data-k]").forEach(h => h.onclick = () => {
+    const key = h.dataset.k;
+    S.sort = S.sort.key === key ? {key, dir: -S.sort.dir} : {key, dir: key === "rtfx" ? -1 : 1};
+    render();
+  });
+}
+
+function controls() {
+  const seg = (id, f) => document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => {
+    document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b)); f(b.dataset.v); render();
+  });
+  seg("kind", v => S.kind = v); seg("norm", v => S.norm = v === "1");
+  $("q").oninput = e => { S.q = e.target.value; render(); };
+  $("sizes").innerHTML = SIZES.map(([k, l]) => `<button class="chip${k === S.size ? " on" : ""}" data-k="${k}">${l}</button>`).join("");
+  $("sizes").onclick = e => { const k = e.target.dataset.k; if (!k) return; S.size = k; document.querySelectorAll("#sizes .chip").forEach(c => c.classList.toggle("on", c.dataset.k === k)); render(); };
+  const langs = [...new Set(D.rows.map(r => r.lang))].sort((a, b) => langName(a).localeCompare(langName(b)));
+  $("langs").innerHTML = `<button class="chip on" data-k="">All</button>` + langs.map(l => `<button class="chip" data-k="${l}">${langName(l)}</button>`).join("");
+  $("langs").onclick = e => {
+    const k = e.target.dataset.k; if (k === undefined) return;
+    k === "" ? S.langs.clear() : (S.langs.has(k) ? S.langs.delete(k) : S.langs.add(k));
+    document.querySelectorAll("#langs .chip").forEach(c => c.classList.toggle("on", c.dataset.k === "" ? S.langs.size === 0 : S.langs.has(c.dataset.k)));
+    render();
+  };
+  $("tabs").innerHTML = TABS.map(([k, l]) => `<button class="tab${k === S.tab ? " on" : ""}" data-k="${k}">${l}</button>`).join("");
+  $("tabs").onclick = e => { const k = e.target.dataset.k; if (!k) return; S.tab = k; S.sort = {key: "avg", dir: 1}; document.querySelectorAll("#tabs .tab").forEach(t => t.classList.toggle("on", t.dataset.k === k)); render(); };
+  const models = new Set(D.rows.map(r => r.model));
+  $("stats").innerHTML = `<span class="stat"><b>${models.size}</b> models</span><span class="stat"><b>${Object.keys(D.datasets).length}</b> datasets</span>` +
+    `<span class="stat"><b>${langs.length}</b> languages</span><span class="stat"><b>${new Set(D.rows.map(r => r.dataset + r.subset)).size}</b> subsets</span>`;
+}
+controls(); render();
+</script>
+</body>
+</html>

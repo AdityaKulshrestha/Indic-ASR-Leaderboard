@@ -36,7 +36,7 @@ class Sample:
     lang: str  # ISO 639-1/3 code, e.g. "hi"
     dataset: str = ""
     subset: str = ""
-    context: Optional[str] = None  # optional contextual prompt (contextual_asr_benchmark)
+    alt_texts: list = field(default_factory=list)  # further reference transcripts (multi-annotator datasets)
     sampling_rate: int = SAMPLING_RATE
     meta: dict = field(default_factory=dict)
 

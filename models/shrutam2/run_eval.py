@@ -5,10 +5,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+import soundfile as sf  # noqa: E402
 import torch  # noqa: E402
+import torchaudio  # noqa: E402
 
 from indic_asr.base import ASRModel, Sample  # noqa: E402
 from indic_asr.runner import main  # noqa: E402
+
+
+def _load_with_soundfile(path, *args, **kwargs):
+    """torchaudio>=2.9 decodes through torchcodec, which needs system FFmpeg libraries (absent on many clusters)."""
+    data, sr = sf.read(path, dtype="float32", always_2d=True)
+    return torch.from_numpy(data.T.copy()), sr
+
+
+torchaudio.load = _load_with_soundfile
 
 
 class Shrutam2(ASRModel):

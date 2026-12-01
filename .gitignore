@@ -6,3 +6,6 @@ results/*
 !results/.gitkeep
 *.wav
 .env
+tmp/
+logs/
+*.egg-info/

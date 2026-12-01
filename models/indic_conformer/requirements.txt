@@ -1,17 +1,24 @@
-# Installed per-model: uv pip install --torch-backend=xpu -r requirements.txt
-numpy
-scipy
+# Needs a CUDA torch wheel; create the venv on a login node with TORCH_BACKEND=cu126 (or similar), not "auto".
+# The checkpoint needs the AI4Bharat NeMo fork (multilingual softmax + language_id). It is an old NeMo,
+# hence the pins below for the packages it breaks with.
+nemo_toolkit[asr] @ git+https://github.com/AI4Bharat/NeMo.git@nemo-v2
+pytorch-lightning<2.5
+lightning<2.5
+numpy<2
+pyarrow>=15,<18
+pandas<2.3
+scipy<1.14
+scikit-learn<1.6
+ml_dtypes<0.5
+onnx<1.17
+datasets==2.20.0
+fsspec[http]==2024.5.0
+huggingface_hub==0.23.5
 soundfile
 regex
 rapidfuzz
-pandas
 tabulate
 tqdm
 requests
-datasets>=2.19
-huggingface_hub
 torch
 torchaudio
-transformers>=4.45
-onnx==1.20.1
-onnxruntime==1.20.1

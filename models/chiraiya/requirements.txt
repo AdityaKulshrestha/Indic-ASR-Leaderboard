@@ -1,0 +1,16 @@
+numpy
+scipy
+soundfile
+regex
+rapidfuzz
+pandas
+tabulate
+tqdm
+requests
+datasets>=2.19
+huggingface_hub
+torch
+torchaudio
+transformers>=5
+accelerate
+sentencepiece

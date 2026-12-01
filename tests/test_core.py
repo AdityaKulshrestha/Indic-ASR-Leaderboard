@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -28,6 +29,11 @@ def test_metrics():
     assert metrics.cer(["नमस्ते"], ["नमस्ते"]) == 0
     # one grapheme cluster wrong out of two
     assert metrics.cer(["का मा"], ["का सा"]) == 50.0
+
+
+def test_multi_reference_uses_closest():
+    assert metrics.wer([["a b c", "a x c"]], ["a x c"]) == 0
+    assert metrics.wer([["a b c", "a y c"]], ["a x c"]) == pytest.approx(100 / 3)
 
 
 class FakeDataset(BenchmarkDataset):
@@ -72,7 +78,7 @@ def _args(tmp_path, model_id="echo"):
     return argparse.Namespace(
         model_id=model_id, device="cpu", dtype="float32", datasets=["fake"], subsets=None, languages=None,
         batch_size=2, max_samples=None, warmup_steps=1, results_dir=str(tmp_path), tag=None,
-        audio_root=None, use_context=False, seed=0, num_workers=2,
+        seed=0, num_workers=2,
     )  # fmt: skip
 
 
@@ -84,6 +90,7 @@ def test_runner_end_to_end_and_language_skip(tmp_path, monkeypatch):
     res = summary["results"]["fake"]
     assert list(res) == ["hi-IN"]  # ta unsupported -> skipped
     assert res["hi-IN"]["wer"] == 0 and res["hi-IN"]["num_samples"] == 5
+    assert res["hi-IN"]["wer_raw"] > 0  # "दुनिया।" vs "दुनिया": only the raw score sees punctuation
     rows = [json.loads(line) for line in open(os.path.join(tmp_path, "echo", "fake", "hi-IN.jsonl"), encoding="utf-8")]
     assert rows[0]["norm_pred"] == "नमस्ते दुनिया"
 

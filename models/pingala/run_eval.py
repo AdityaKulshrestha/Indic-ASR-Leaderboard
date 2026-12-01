@@ -1,4 +1,4 @@
-"""Shunya Labs Pingala V1 Universal (Whisper architecture, 204 languages)."""
+"""Shunya Labs zero-stt-hinglish (Whisper-medium fine-tune for Hindi / Hinglish and English)."""
 
 import sys
 from pathlib import Path
@@ -12,10 +12,9 @@ from indic_asr.runner import main  # noqa: E402
 
 
 class Pingala(ASRModel):
-    name = "pingala-v1-universal"
-    default_model_id = "shunyalabs/pingala-v1-universal"  # gated: accept terms + HF_TOKEN
-    # Whisper's language list has no Odia.
-    supported_languages = ["bn", "gu", "hi", "kn", "ml", "mr", "pa", "ta", "te", "en"]
+    name = "zero-stt-hinglish"
+    default_model_id = "shunyalabs/zero-stt-hinglish"
+    supported_languages = ["hi", "en"]  # other languages are left empty
 
     def load(self):
         from transformers import pipeline

@@ -31,6 +31,8 @@ def load_results(results_dir: str) -> pd.DataFrame:
                         "lang": r["lang"],
                         "wer": r["wer"],
                         "cer": r["cer"],
+                        "wer_raw": r.get("wer_raw"),
+                        "cer_raw": r.get("cer_raw"),
                         "rtfx": r["rtfx"],
                         "num_samples": r["num_samples"],
                     }
@@ -39,22 +41,23 @@ def load_results(results_dir: str) -> pd.DataFrame:
 
 
 def leaderboard(df: pd.DataFrame, dataset: str | None = None, metric: str = "wer") -> pd.DataFrame:
-    """Models ranked by macro-average ``metric`` over languages, with per-language columns."""
+    """Models ranked by macro-average ``metric`` over subsets, with per-subset columns."""
     if df.empty:
         return df
     d = df if dataset is None else df[df["dataset"] == dataset]
-    wide = d.pivot_table(index="model", columns="lang", values=metric, aggfunc="mean")
+    d = d.dropna(subset=[metric])
+    wide = d.pivot_table(index="model", columns="subset", values=metric, aggfunc="mean")
     out = pd.DataFrame(index=wide.index)
-    out[f"Avg {metric.upper()}"] = wide.mean(axis=1).round(2)
+    out[f"Avg {metric.upper().replace('_', ' ')}"] = wide.mean(axis=1).round(2)
     out["RTFx"] = d.groupby("model")["rtfx"].mean().round(2)
     out = out.join(wide.round(2))
-    return out.sort_values(f"Avg {metric.upper()}").reset_index().rename(columns={"model": "Model"})
+    return out.sort_values(f"Avg {metric.upper().replace('_', ' ')}").reset_index().rename(columns={"model": "Model"})
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--results_dir", default="results")
-    p.add_argument("--metric", default="wer", choices=["wer", "cer"])
+    p.add_argument("--metric", default="wer", choices=["wer", "cer", "wer_raw", "cer_raw"], help="*_raw = unnormalised text")
     p.add_argument("--csv", default=None)
     args = p.parse_args()
     df = load_results(args.results_dir)
@@ -63,7 +66,7 @@ def main() -> None:
         return
     for dataset in sorted(df["dataset"].unique()):
         table = leaderboard(df, dataset, args.metric)
-        print(f"\n### {dataset} ({args.metric.upper()}, lower is better)\n")
+        print(f"\n### {dataset} ({args.metric}, lower is better)\n")
         print(table.to_markdown(index=False) if hasattr(table, "to_markdown") else table.to_string(index=False))
     if args.csv:
         df.to_csv(args.csv, index=False)

@@ -8,24 +8,30 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent)]  # works both in the repo (leaderboard/) and flat in a Space
 
 import gradio as gr  # noqa: E402
 
 from indic_asr.score import leaderboard, load_results  # noqa: E402
 
-RESULTS_DIR = os.environ.get("RESULTS_DIR", str(Path(__file__).resolve().parents[1] / "results"))
+RESULTS_DIR = os.environ.get("RESULTS_DIR") or str(next(p for p in (HERE / "results", HERE.parent / "results") if p.is_dir()))
 SPONSORS_URL = "https://github.com/sponsors/AdityaKulshrestha"
 SUBMIT_EMAIL = "kulshresthaaditya02@gmail.com"
 
 DATASET_TITLES = {
-    "contextual_asr": "Contextual ASR (Sarvam AI)",
-    "indicst": "IndicST (Krutrim AI Labs)",
+    "ringg_asr": "Hindi ASR Benchmark (RinggAI)",
+    "vaani": "Vaani Benchmark (ARTPARK-IISc)",
+}
+
+METRICS = {
+    "wer": "WER (normalised)", "cer": "CER (normalised)",
+    "wer_raw": "WER (unnormalised)", "cer_raw": "CER (unnormalised)",
 }
 
 INTRO = """# 🇮🇳 Indic ASR Leaderboard
 Benchmarking automatic speech recognition for Indian languages. Models are ranked by macro-averaged
-**WER** (lower is better) over languages; **RTFx** is audio seconds transcribed per second of compute
+**WER** (lower is better) over subsets (per-subset columns are shown); **RTFx** is audio seconds transcribed per second of compute
 (higher is better; API models include network latency). Text is normalised identically for references
 and predictions (Unicode NFC, punctuation/zero-width removal, digit unification)."""
 
@@ -40,12 +46,10 @@ link (Hugging Face repo or API details), supported languages, and any access ins
 run the benchmark yourself (see the repository README) and send the `results/<model>/summary.json`.
 
 ### 🙏 Credits
-* **IndicST** - [Krutrim AI Labs](https://huggingface.co/datasets/krutrim-ai-labs/IndicST). Shah, Saxena, Bharadwaj, Adavanne, Adiga,
-  *"IndicST: Indian Multilingual Translation Corpus For Evaluating Speech Large Language Models"*, ICASSP 2025.
-  Its test subsets derive from Kathbath, Svarah and AI4Bharat conversational data.
-* **Contextual ASR Benchmark** - [Sarvam AI](https://huggingface.co/datasets/sarvamai/contextual_asr_benchmark).
+* **ASR Benchmarking Dataset** - [RinggAI](https://huggingface.co/datasets/RinggAI/ASR-Benchmarking-Dataset), aggregating Common Voice, FLEURS, IndicTTS, Kathbath and MUCS.
+* **Vaani Benchmark V1.0** - [ARTPARK-IISc](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0), IISc Bengaluru (CC-BY-4.0).
 * Methodology and tooling inspired by the [Open ASR Leaderboard](https://github.com/huggingface/open_asr_leaderboard) by Hugging Face.
-* Thanks to all model authors: AI4Bharat, Bodhan AI, BharatGen, Adalat AI, Shunya Labs, ARTPARK-IISc.
+* Thanks to all model authors: AI4Bharat, Bodhan AI, BharatGen, Adalat AI, Shunya Labs, ARTPARK-IISc, Aditya Kulshrestha (Chiraiya).
 """
 
 
@@ -53,7 +57,7 @@ def build_tables():
     df = load_results(RESULTS_DIR)
     tables = {}
     for dataset in sorted(df["dataset"].unique()) if not df.empty else []:
-        for metric in ("wer", "cer"):
+        for metric in METRICS:
             tables[(dataset, metric)] = leaderboard(df, dataset, metric)
     return tables
 
@@ -67,8 +71,8 @@ def build_app() -> gr.Blocks:
         datasets = sorted({d for d, _ in tables})
         for dataset in datasets:
             with gr.Tab(DATASET_TITLES.get(dataset, dataset)):
-                for metric in ("wer", "cer"):
-                    gr.Markdown(f"#### {metric.upper()} (%) - lower is better")
+                for metric in METRICS:
+                    gr.Markdown(f"#### {METRICS[metric]} (%) - lower is better")
                     gr.Dataframe(tables[(dataset, metric)], interactive=False)
         gr.Markdown(FOOTER)
     return demo

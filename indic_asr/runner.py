@@ -23,7 +23,7 @@ def build_parser(model_cls: Type[ASRModel]) -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=f"Indic ASR leaderboard evaluation: {model_cls.name}")
     p.add_argument("--model_id", type=str, default=model_cls.default_model_id)
     p.add_argument("--datasets", nargs="+", default=list(DATASETS), choices=list(DATASETS))
-    p.add_argument("--subsets", nargs="*", default=None, help="Subset names (default: all). e.g. hi-IN conv-ta")
+    p.add_argument("--subsets", nargs="*", default=None, help="Subset names (default: all). e.g. fleurs mucs")
     p.add_argument("--languages", nargs="*", default=None, help="Restrict to ISO codes, e.g. hi ta")
     p.add_argument("--batch_size", type=int, default=16)
     p.add_argument("--max_samples", type=int, default=None, help="Cap samples per subset (debugging).")
@@ -32,8 +32,6 @@ def build_parser(model_cls: Type[ASRModel]) -> argparse.ArgumentParser:
     p.add_argument("--dtype", type=str, default="bfloat16", choices=["float32", "float16", "bfloat16"])
     p.add_argument("--results_dir", type=str, default="results")
     p.add_argument("--tag", type=str, default=None, help="Result folder name (default: model id).")
-    p.add_argument("--audio_root", type=str, default=None, help="Local audio for IndicST kathbath/svarah subsets.")
-    p.add_argument("--use_context", action="store_true", help="Keep the dataset context string for models that use it.")
     p.add_argument("--seed", type=int, default=42)
     model_cls.add_args(p)
     return p
@@ -81,9 +79,6 @@ def evaluate_subset(model: ASRModel, ds, subset: str, args) -> tuple[list[dict],
     audio_s = infer_s = 0.0
 
     for step, batch in enumerate(tqdm(_batches(samples, args.batch_size), desc=subset)):
-        if not args.use_context:
-            for s in batch:
-                s.context = None
         if step == 0:
             for _ in range(args.warmup_steps):  # warmup on the first batch, not timed
                 model.predict(batch)
@@ -101,19 +96,29 @@ def evaluate_subset(model: ASRModel, ds, subset: str, args) -> tuple[list[dict],
                     "id": s.id,
                     "lang": s.lang,
                     "text": s.text,
+                    "raw_refs": [s.text, *s.alt_texts],
                     "pred_text": pred,
                     "norm_text": normalize(s.text),
+                    "norm_refs": [normalize(t) for t in [s.text, *s.alt_texts]],
                     "norm_pred": normalize(pred),
                     "audio_length_s": round(s.duration, 3),
                     "transcription_time_s": round(per_sample_t, 4),
                 }
             )
 
-    scored = [r for r in rows if r["norm_text"]]  # drop references that normalise to empty
-    refs, hyps = [r["norm_text"] for r in scored], [r["norm_pred"] for r in scored]
+    # Utterances whose references all normalise to empty are dropped; with several references the closest counts.
+    for r in rows:
+        r["norm_refs"] = [t for t in r["norm_refs"] if t]
+    scored = [r for r in rows if r["norm_refs"]]
+    refs, hyps = [r["norm_refs"] for r in scored], [r["norm_pred"] for r in scored]
+    raw = [r for r in rows if any(t.strip() for t in r["raw_refs"])]  # unnormalised: whitespace-trimmed only
+    raw_refs = [[t.strip() for t in r["raw_refs"] if t.strip()] for r in raw]
+    raw_hyps = [r["pred_text"].strip() for r in raw]
     summary = {
         "wer": round(metrics.wer(refs, hyps), 2),
         "cer": round(metrics.cer(refs, hyps), 2),
+        "wer_raw": round(metrics.wer(raw_refs, raw_hyps), 2),
+        "cer_raw": round(metrics.cer(raw_refs, raw_hyps), 2),
         "rtfx": round(metrics.rtfx(audio_s, infer_s), 2),
         "num_samples": len(scored),
         "audio_hours": round(audio_s / 3600, 4),
@@ -133,7 +138,7 @@ def run(model: ASRModel, args) -> dict:
             summary["results"] = json.load(f).get("results", {})
 
     for name in args.datasets:
-        ds = get_dataset(name, audio_root=args.audio_root) if name == "indicst" else get_dataset(name)
+        ds = get_dataset(name)
         subsets = args.subsets or ds.subsets()
         for subset in subsets:
             if subset not in ds.subsets():
@@ -142,13 +147,7 @@ def run(model: ASRModel, args) -> dict:
             if (args.languages and lang not in args.languages) or not model.supports(lang):
                 print(f"skip {name}/{subset}: language '{lang}' filtered or unsupported by {model.name}")
                 continue
-            try:
-                rows, res = evaluate_subset(model, ds, subset, args)
-            except RuntimeError as exc:
-                if "audio_root" in str(exc):
-                    print(f"skip {name}/{subset}: {exc}")
-                    continue
-                raise
+            rows, res = evaluate_subset(model, ds, subset, args)
             os.makedirs(os.path.join(out_dir, name), exist_ok=True)
             with open(os.path.join(out_dir, name, f"{subset}.jsonl"), "w", encoding="utf-8") as f:
                 for r in rows:

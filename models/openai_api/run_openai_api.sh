@@ -7,17 +7,17 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 export PYTHONPATH="${REPO_ROOT}:${PYTHONPATH:-}"
 
-# Per-model environment (isolated deps); PyTorch comes from the XPU wheel index.
+# Per-model environment (isolated deps); PyTorch backend auto-detected (override TORCH_BACKEND).
 VENV="${VENV:-${SCRIPT_DIR}/.venv}"
 if [[ ! -x "${VENV}/bin/python" ]]; then
     uv venv "${VENV}" --python "${PYTHON_VERSION:-3.11}"
-    uv pip install --python "${VENV}/bin/python" --torch-backend=xpu -r "${SCRIPT_DIR}/requirements.txt"
+    uv pip install --python "${VENV}/bin/python" --torch-backend="${TORCH_BACKEND:-auto}" -r "${SCRIPT_DIR}/requirements.txt"
 fi
 PY="${VENV}/bin/python"
 
 MODEL_ID="${MODEL_ID:-whisper-1}"
 BASE_URL="${BASE_URL:-https://api.openai.com/v1}"
-DATASETS="${DATASETS:-contextual_asr indicst}"
+DATASETS="${DATASETS:-ringg_asr vaani}"
 RESULTS_DIR="${RESULTS_DIR:-${REPO_ROOT}/results}"
 EXTRA_ARGS=()
 [[ -n "${MAX_SAMPLES:-}" ]] && EXTRA_ARGS+=(--max_samples "${MAX_SAMPLES}")

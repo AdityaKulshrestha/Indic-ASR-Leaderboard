@@ -10,10 +10,12 @@ text normalisation, same metrics (WER, CER, RTFx).
 
 | Key | Source | Notes |
 |---|---|---|
-| `contextual_asr` | [sarvamai/contextual_asr_benchmark](https://huggingface.co/datasets/sarvamai/contextual_asr_benchmark) | 10 languages (bn gu hi kn ml mr or pa ta te), test split, includes a `context` string per clip. |
-| `indicst` | [krutrim-ai-labs/IndicST](https://huggingface.co/datasets/krutrim-ai-labs/IndicST) (ASR only) | `conv-<lang>`: AI4Bharat conversational sentences with synthetic speech, audio ships with the repo (default). `kathbath-<lang>`, `svarah-en`: IndicST publishes only the manifests, so pass the audio with `--audio_root`. |
+| `ringg_asr` | [RinggAI/ASR-Benchmarking-Dataset](https://huggingface.co/datasets/RinggAI/ASR-Benchmarking-Dataset) | Hindi, `eval` split, ~15.5 h. Subsets: `commonvoice`, `fleurs`, `indictts`, `kathbath`, `kathbath_noisy`, `mucs`. Reference: `original_reference`. |
+| `vaani` | [ARTPARK-IISc/Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0) | 14 languages (hindi telugu malayalam mizo nepali khortha bengali assamese chhattisgarhi gujarati manipuri nyishi tamil english), `test` split, ~24.8 h, three human transcripts per clip. **Gated**: accept the terms on the dataset page with the account behind `HF_TOKEN`. |
 
-Both datasets are gated or require accepting terms on the Hub: export `HF_TOKEN` first.
+For `vaani`, bracketed annotations (`(..)`, `[..]`, `{..}`, `<..>`) are stripped from the references and every clip is
+scored against its closest transcript (multi-reference WER/CER, `indic_asr/metrics.py`). Models only run on the
+languages they support; the other languages stay empty in the tables. Export `HF_TOKEN` first for gated models.
 
 ## Setup (uv)
 
@@ -30,27 +32,58 @@ Model dependencies are uv extras: `--extra models` (transformers based models), 
 ## Run a benchmark
 
 ```bash
-bash models/pingala/run_pingala.sh                       # all datasets, all supported languages
-MAX_SAMPLES=50 DATASETS="contextual_asr" bash models/koyal/run_koyal.sh   # quick check
+bash models/pingala/run_pingala.sh                       # all datasets and subsets
+MAX_SAMPLES=50 DATASETS=ringg_asr bash models/koyal/run_koyal.sh   # quick check
 ```
 
 Each `models/<name>/` folder has exactly two files: `run_eval.py` (inference) and `run_<name>.sh`
 (launcher). Useful variables: `MODEL_ID`, `BATCH_SIZE`, `DATASETS`, `DEVICE`, `MAX_SAMPLES`,
-`AUDIO_ROOT`, `RESULTS_DIR`, `UV_EXTRAS`. Extra flags are forwarded to `run_eval.py`
+`RESULTS_DIR`, `TORCH_BACKEND`. Extra flags are forwarded to `run_eval.py`
 (`uv run python models/pingala/run_eval.py --help`).
 
 | Folder | Model | Languages |
 |---|---|---|
-| `indic_conformer` | [ai4bharat/indic-conformer-600m-multilingual](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual) | IN-22 |
+| `indic_conformer` | [ai4bharat/IndicConformer](https://huggingface.co/ai4bharat/IndicConformer) (NeMo, AI4Bharat NeMo fork) | IN-22 |
 | `indic_transcribe_core` | [bodhan-ai/indic-transcribe-core](https://huggingface.co/bodhan-ai/indic-transcribe-core) | 25 |
 | `shrutam2` | [bharatgenai/Shrutam-2](https://huggingface.co/bharatgenai/Shrutam-2) | 12 |
 | `koyal` | [adalat-ai/koyal-indic-600m-1.0](https://huggingface.co/adalat-ai/koyal-indic-600m-1.0) | hi kn ml te |
-| `pingala` | [shunyalabs/pingala-v1-universal](https://huggingface.co/shunyalabs/pingala-v1-universal) | 204 (Whisper) |
+| `pingala` | [shunyalabs/zero-stt-hinglish](https://huggingface.co/shunyalabs/zero-stt-hinglish) (Whisper-medium fine-tune) | hi en |
+| `chiraiya` | [Aditya02/chiraiya-grpo](https://huggingface.co/Aditya02/chiraiya-grpo) | hi |
 | `sravaani` | [ARTPARK-IISc/SraVaani-1.0](https://huggingface.co/ARTPARK-IISc/SraVaani-1.0) | 65 |
 | `openai_api` | any OpenAI-compatible transcription API | example of an API model |
 
 Several of these are gated; accept their terms with the account behind `HF_TOKEN`.
-Unsupported languages are skipped automatically.
+Languages a model does not support are skipped automatically.
+
+
+### Run on a Slurm GPU cluster
+
+`tmp/` is git-ignored; create `tmp/run_benchmark.slurm` (the commands below are the whole recipe):
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=indic-asr
+#SBATCH --partition=<gpu-partition>      # e.g. h200
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:1                     # required, otherwise no GPU is visible
+#SBATCH --cpus-per-task=16
+#SBATCH --time=04:00:00
+#SBATCH --output=tmp/logs/%x-%j.log
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR}"                 # submit from the repository root
+export PATH="${HOME}/.local/bin:${PATH}" # uv
+export DEVICE=cuda:0
+bash "models/${MODEL:-sravaani}/run_${MODEL:-sravaani}.sh"
+```
+
+1. **Prepare on a login node (internet access):** `uv sync`, `export HF_TOKEN=hf_...`, then run the launcher
+   once with `MAX_SAMPLES=8 DEVICE=cpu` or just create the venv and pre-download the weights and dataset.
+2. **Submit from the repo root:** `mkdir -p tmp/logs && MODEL=pingala sbatch --export=ALL tmp/run_benchmark.slurm`
+   (`--export=ALL` forwards `HF_TOKEN`; add `HF_HUB_OFFLINE=1` if compute nodes have no internet).
+3. **Smoke test first:** `sbatch --time=00:15:00 --export=ALL,MAX_SAMPLES=8 tmp/run_benchmark.slurm`.
+4. **Watch and score:** `squeue -u $USER`, `tail -f tmp/logs/indic-asr-<jobid>.log`, then
+   `uv run python -m indic_asr.score` (see Standardisation for `--metric` options).
 
 ## Add a model
 
@@ -85,13 +118,14 @@ change of parent class.
 * **Unified sample schema** (`Sample`): 16 kHz mono float32 audio, reference text, ISO language code.
 * **Shared normaliser** (`indic_asr/normalizer.py`) applied to both references and predictions: NFC,
   zero-width removal, digit unification across scripts, punctuation/danda removal, lower-casing.
-* **Metrics** (`indic_asr/metrics.py`): WER (word level), CER (grapheme level, suited to Indic scripts)
+* **Metrics** (`indic_asr/metrics.py`): WER (word level), CER (grapheme level, suited to Indic scripts), each reported
+  on normalised text (`wer`, `cer`) and on unnormalised text (`wer_raw`, `cer_raw`; exact strings, whitespace-trimmed)
   and **RTFx** = audio seconds / inference seconds. Warmup batches are excluded from timing and GPU work
   is synchronised. For API models RTFx includes network latency.
 * **Reproducibility**: fixed seed, greedy/default decoding, per-model batch size recorded in the launcher.
 * **Outputs**: `results/<model>/<dataset>/<subset>.jsonl` (reference, prediction, normalised texts,
   durations) and `results/<model>/summary.json`.
-* **Scoring**: `uv run python -m indic_asr.score` prints per-dataset tables ranked by macro-average WER.
+* **Scoring**: `uv run python -m indic_asr.score` prints per-dataset tables ranked by macro-average WER over subsets, with per-subset columns (`--metric wer|cer|wer_raw|cer_raw`).
 
 ## Leaderboard
 
@@ -99,9 +133,18 @@ change of parent class.
 uv run --extra leaderboard python leaderboard/app.py
 ```
 
-A Gradio app (like the original Space) with one tab per dataset, WER and CER tables, and footers for
-supporting the project, submitting models and credits. Deploy it as a Hugging Face Space by copying
-`leaderboard/app.py` and `indic_asr/`, and setting `RESULTS_DIR`.
+A Gradio app (like the original Space) with normalised and unnormalised WER and CER tables, and footers for
+supporting the project, submitting models and credits.
+
+### Publish to a free static Hugging Face Space
+
+```bash
+export HF_TOKEN=<your-write-token>
+uv run python scripts/push_space.py --space_id <owner>/<space-name>
+```
+
+This renders `results/*/summary.json` into a static `index.html` (no hardware or Gradio needed) and
+creates the Space if it does not exist. Live: https://huggingface.co/spaces/Aditya02/Indic-ASR-Leaderboard
 
 ## Tests
 
@@ -116,11 +159,9 @@ uv run pytest
 
 ## Credits & citations
 
-* **IndicST**: Krutrim AI Labs. Sanket Shah, Kavya Ranjan Saxena, Kancharana Manideep Bharadwaj, Sharath Adavanne,
-  Nagaraj Adiga, *IndicST: Indian Multilingual Translation Corpus For Evaluating Speech Large Language Models*,
-  ICASSP 2025. Built on Kathbath, Svarah and AI4Bharat conversational data. Check the dataset licence before reuse.
-* **Contextual ASR Benchmark**: Sarvam AI, [sarvamai/contextual_asr_benchmark](https://huggingface.co/datasets/sarvamai/contextual_asr_benchmark).
+* **ASR Benchmarking Dataset**: RinggAI, [RinggAI/ASR-Benchmarking-Dataset](https://huggingface.co/datasets/RinggAI/ASR-Benchmarking-Dataset). It aggregates Common Voice, FLEURS, IndicTTS, Kathbath (clean and noisy) and MUCS; check each source licence.
 * **Open ASR Leaderboard**: Hugging Face, the design this project follows (Apache-2.0).
+* **Vaani Benchmark**: ARTPARK-IISc / IISc Bengaluru, [Vaani-Benchmark-V1.0](https://huggingface.co/datasets/ARTPARK-IISc/Vaani-Benchmark-V1.0) (CC-BY-4.0); Pulikodan et al., *VAANI: Capturing the language landscape for an inclusive digital India*, 2026 (arXiv:2603.28714).
 * Model authors: AI4Bharat, Bodhan AI, BharatGen, Adalat AI, Shunya Labs, ARTPARK-IISc.
 
 Licensed under Apache-2.0. Datasets and models keep their own licences.
